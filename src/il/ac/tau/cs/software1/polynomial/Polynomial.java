@@ -122,8 +122,11 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		double[] result = new double[coefficients.length];
+		for (int i = 1; i < coefficients.length; i++) {
+			result[i - 1] = i * coefficients[i];
+		}
+		return new Polynomial(result);
 	}
 
 	/*
@@ -132,7 +135,8 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		// TODO (Question 6): implement
-		return false;
+		Polynomial firstDerivative = this.getFirstDerivation();
+		Polynomial secondDerivative = firstDerivative.getFirstDerivation();
+		return secondDerivative.computePolynomial(x) != 0.0 && firstDerivative.computePolynomial(x) == 0.0;
 	}
 }
